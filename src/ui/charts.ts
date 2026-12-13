@@ -125,10 +125,10 @@ export function renderPoolExhaustionChartSvg(
  */
 export function renderGoldTimelineSvg(game: GridGameTelemetry): string {
   const width = 680;
-  const height = 228;
+  const height = 242;
   const padL = 56;
   const padR = 24;
-  const padT = 20;
+  const padT = 30;
   const padB = 34;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
@@ -186,6 +186,8 @@ export function renderGoldTimelineSvg(game: GridGameTelemetry): string {
     .join('');
 
   return `<svg viewBox="0 0 ${width} ${height}" class="gold-timeline-svg" role="img" aria-label="Game ${game.gameNumber} Gold Differential timeline">
+    <text x="${padL}" y="14" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">◆ ${game.blueTeamCode} BLUE OBJECTIVES (TOP)</text>
+    <text x="${width - padR}" y="14" fill="#fda4af" font-size="9" text-anchor="end" font-family="JetBrains Mono, monospace">◆ ${game.redTeamCode} RED OBJECTIVES (BOTTOM)</text>
     ${yTicks}
     <line x1="${x15.toFixed(1)}" y1="${padT}" x2="${x15.toFixed(1)}" y2="${height - padB}" stroke="#f59e0b" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.8"/>
     <text x="${(x15 + 5).toFixed(1)}" y="${padT + 22}" fill="#f59e0b" font-size="9" font-family="JetBrains Mono, monospace">GD@15: ${game.goldDiffAt15 >= 0 ? '+' : ''}${game.goldDiffAt15}g</text>
@@ -193,7 +195,5 @@ export function renderGoldTimelineSvg(game: GridGameTelemetry): string {
     <path d="${pts}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     ${objMarkers}
     ${minuteTicks}
-    <text x="${width - padR}" y="${padT + 11}" fill="#7dd3fc" font-size="9" text-anchor="end" font-family="JetBrains Mono, monospace">${game.blueTeamCode} BLUE OBJECTIVES ▲</text>
-    <text x="${width - padR}" y="${height - padB - 6}" fill="#fda4af" font-size="9" text-anchor="end" font-family="JetBrains Mono, monospace">${game.redTeamCode} RED OBJECTIVES ▼</text>
   </svg>`;
 }
