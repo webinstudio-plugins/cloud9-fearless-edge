@@ -1,0 +1,21 @@
+{
+  "name": "cloud9-fearless-edge",
+  "version": "1.0.0",
+  "description": "FearlessEdge — League of Legends Bo5 Fearless Draft & Macro Scouting Engine by Webin Studio for Cloud9 x JetBrains Sky's The Limit Hackathon 2026",
+  "type": "module",
+  "license": "MIT",
+  "author": "Webin Studio <support@webinstudio.co.kr>",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}
